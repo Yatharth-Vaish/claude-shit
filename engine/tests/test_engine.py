@@ -183,3 +183,25 @@ def test_hdr_is_brought_to_normal_brightness(lib):
     g = lambda s: lut[int(round(s * 32)) * (33 * 33 + 33 + 1)][0]
     assert .85 < g(.75) <= 1 and .3 < g(.38) < .6 and g(0) == 0 and g(1) == pytest.approx(1, abs=.01)
     assert all(g(a / 32) <= g((a + 1) / 32) + 1e-6 for a in range(32))
+
+
+def test_score_keeps_picture_ducks_and_drops(lib, tmp_path):
+    """Music under a finished reel: same picture, quieter under speech, silent in the drop, nothing overwritten."""
+    from ave import score
+    t = np.arange(SR * 12) / SR
+    talk = np.where((t % 4) < 2.5, 1, 0) * np.sin(2 * np.pi * 180 * t) * (.6 + .4 * np.sin(2 * np.pi * 4 * t)) * .3
+    song = np.random.default_rng(1).normal(0, .1, SR * 8)
+    audio.save(tmp_path / "v.wav", talk); audio.save(tmp_path / "song.wav", song)
+    r = tmp_path / "reel.mp4"
+    ff("-f", "lavfi", "-i", "testsrc2=s=108x192:r=30:d=12", "-i", tmp_path / "v.wav", "-c:v", "libx264", "-c:a", "aac", "-shortest", r)
+    out, _, m = score.score(r, str(tmp_path / "song.wav"), tmp_path / "v.wav", ["6.0-6.6"])
+    two, *_ = score.score(r, str(tmp_path / "song.wav"))
+    assert out != two and out.exists() and two.exists()
+    md5 = lambda p: subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-map", "0:v", "-c", "copy", "-f", "md5", "-"], capture_output=True).stdout
+    assert md5(r) == md5(out)
+    L = lambda a, b: 20 * np.log10(np.sqrt((m[int(a * SR):int(b * SR)] ** 2).mean()) + 1e-9)
+    assert L(3.5, 3.95) - L(1, 2.4) > 3                    # breathes in the pauses
+    assert L(6.2, 6.55) < -80 < L(6.65, 7.5)               # silent, then back
+    assert abs(audio.lufs(audio.load(out, channels=2)) + 14) < .5
+    with pytest.raises(util.AveError): score.times(["5-99"], 12)
+    with pytest.raises(util.AveError): score.score(r, "no-such-track")

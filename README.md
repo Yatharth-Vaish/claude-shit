@@ -48,6 +48,8 @@ footage -> words + intensity + restarts -> plan.json -> picture + mix -> checks 
 - **Sounds land, not start.** Each effect's peak is measured, so a whoosh peaks on the cut. Works for any pack you add.
 - **Nothing ships unchecked.** Loudness, peaks, dead air, black frames, pacing and hook speed are measured on every export.
 
+**Music under a reel from any other editor:** `./ave score reel.mp4 --voice voice_clean.wav --music pulse warm tension --drop 42.05-42.62`. It ducks under the voice, goes silent for the drop and returns on a beat. The picture is copied, never re-encoded, and nothing is overwritten.
+
 Run it by hand: `./ave --help`. Test the engine: `./ave-test`.
 
 ## Limits

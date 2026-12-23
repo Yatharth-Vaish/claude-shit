@@ -76,6 +76,14 @@ def c_qc(a):
     report(qc.check(find(a.file), tl))
 
 
+def c_score(a):
+    from .audio import lufs
+    from .score import score
+    for m in a.music:
+        out, reel, bed = score(a.video, m, a.voice, a.drop, a.gain)
+        log(f"{out}\n  music sits {lufs(reel) - lufs(bed):.0f} dB under the reel, picture copied untouched")
+
+
 def c_look(a):
     """Stills straight from the plan, in seconds instead of a full render."""
     import cv2, numpy as np
@@ -185,6 +193,9 @@ def main(argv=None):
     cmd("cues", c_cues, "print every event in output time and verify sound sync", A("project"))
     cmd("render", c_render, "render and check", A("project"), A("--draft", action="store_true", help="half size, fast"), A("--range", help="e.g. 3-9"),
         A("--no-music", action="store_true", help="leave music out, to add trending audio inside the app"))
+    cmd("score", c_score, "put music under a finished reel from any editor; the picture is copied, not re-encoded", A("video"),
+        A("--music", nargs="+", default=["pulse"], help="names or files; several make one version each"), A("--voice", help="clean voice file, so effects do not trigger the ducking"),
+        A("--drop", action="append", default=[], help="silence, e.g. 42.05-42.62; ends on the key word. Repeatable"), A("--gain", type=float, default=-15, help="dB relative to the reel"))
     cmd("qc", c_qc, "check any video file", A("file"), A("--project"))
     cmd("ref", c_ref, "measure reference videos (links or files)", A("items", nargs="*"), A("--lane", default="", help="group, e.g. talking or cinematic"), nospeech)
     cmd("learn", c_learn, "turn references into a style", A("style"), A("--lane"), A("--base", default="punchy"))
