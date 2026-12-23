@@ -1,0 +1,57 @@
+{
+  "name": "cinematic",
+  "about": "Slow, warm, filmy. Silence is a sound. No effects unless they are in the scene.",
+  "extends": "punchy",
+  "cut": {
+    "pad_in": 0.12,
+    "pad_out": 0.25,
+    "word_gap": 0.5,
+    "sentence_gap": 0.8,
+    "earned_pause": 1.2,
+    "tail": 1.5
+  },
+  "structure": {
+    "min_section": 12,
+    "transition": "fade"
+  },
+  "camera": {
+    "tight": 1.06,
+    "punch": 1.0,
+    "drift": 1.06,
+    "punches_per_min": 0,
+    "min_gap": 8
+  },
+  "captions": {
+    "style": "serif",
+    "max_words": 7,
+    "y": 0.8,
+    "color": "#F6EFE3",
+    "accent": "#F6EFE3",
+    "upper": false
+  },
+  "sfx": {
+    "per_min": 3,
+    "turn": null,
+    "stress": [],
+    "impact": null,
+    "riser": null
+  },
+  "music": {
+    "mood": "warm",
+    "gain_db": -13,
+    "duck_db": -6,
+    "drop": false,
+    "fade_in": 1.0,
+    "fade_out": 2.5
+  },
+  "montage": {
+    "shot": 3.2,
+    "transition": "fade"
+  },
+  "grade": {
+    "preset": "warm",
+    "strength": 1.0,
+    "grain": 0.35,
+    "vignette": 0.3
+  }
+}

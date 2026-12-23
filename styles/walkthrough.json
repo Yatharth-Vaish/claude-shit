@@ -1,0 +1,57 @@
+{
+  "name": "walkthrough",
+  "about": "Long-form screen, gameplay or explainer. Clear over loud; energy comes from pacing and structure.",
+  "extends": "punchy",
+  "format": "horizontal",
+  "cut": {
+    "pad_in": 0.07,
+    "pad_out": 0.14,
+    "word_gap": 0.3,
+    "sentence_gap": 0.42,
+    "earned_pause": 0.7,
+    "tail": 1.0
+  },
+  "structure": {
+    "min_section": 20,
+    "transition": "zoom"
+  },
+  "camera": {
+    "tight": 1.0,
+    "punch": 1.08,
+    "drift": 1.0,
+    "punches_per_min": 4,
+    "min_gap": 8
+  },
+  "captions": {
+    "style": "clean",
+    "max_words": 6,
+    "y": 0.88,
+    "color": "#FFFFFF",
+    "accent": "#7CE0FF",
+    "upper": false
+  },
+  "sfx": {
+    "per_min": 6,
+    "turn": "whoosh",
+    "turn_db": -13,
+    "stress": [
+      "pop"
+    ],
+    "stress_db": -16,
+    "impact": "hit",
+    "impact_db": -11,
+    "riser": null
+  },
+  "music": {
+    "mood": "tension",
+    "gain_db": -20,
+    "duck_db": -6,
+    "drop": true,
+    "fade_in": 0.5,
+    "fade_out": 2.0
+  },
+  "montage": {
+    "shot": 2.4,
+    "transition": "cut"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "name": "punchy",
+  "about": "Fast talking-head for Reels and Shorts. Tight air, size changes on jump cuts, one real silence.",
+  "format": "vertical",
+  "fps": 30,
+  "cut": {
+    "pad_in": 0.05,
+    "pad_out": 0.09,
+    "word_gap": 0.16,
+    "sentence_gap": 0.24,
+    "earned_pause": 0.45,
+    "tail": 0.5
+  },
+  "structure": {
+    "min_section": 7,
+    "transition": "whip"
+  },
+  "camera": {
+    "tight": 1.14,
+    "punch": 1.12,
+    "drift": 1.035,
+    "punches_per_min": 14,
+    "min_gap": 2.2
+  },
+  "captions": {
+    "style": "pop",
+    "max_words": 3,
+    "y": 0.7,
+    "color": "#FFFFFF",
+    "accent": "#FFD60A",
+    "upper": true
+  },
+  "sfx": {
+    "per_min": 18,
+    "turn": "whoosh",
+    "turn_db": -9,
+    "stress": [
+      "pop",
+      "hit",
+      "click"
+    ],
+    "stress_db": -13,
+    "impact": "boom",
+    "impact_db": -5,
+    "riser": "riser",
+    "riser_db": -15
+  },
+  "music": {
+    "mood": "pulse",
+    "gain_db": -12,
+    "duck_db": -7,
+    "drop": true,
+    "fade_in": 0.02,
+    "fade_out": 1.0
+  },
+  "montage": {
+    "shot": 1.1,
+    "transition": "cut"
+  },
+  "audio": {
+    "voice": true,
+    "denoise": false,
+    "target_lufs": -14
+  },
+  "grade": {
+    "preset": "clean",
+    "strength": 1.0,
+    "grain": 0,
+    "vignette": 0.15
+  }
+}

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Runs the engine from anywhere: ./ave new my-reel raw-footage/take1.mov
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+py="${AVE_PYTHON:-$here/.venv/bin/python}"
+[[ -x "$py" ]] || { echo "Not set up yet. Run: ./setup.sh" >&2; exit 1; }
+PYTHONPATH="$here/engine" exec "$py" -m ave "$@"

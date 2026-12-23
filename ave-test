@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Fast checks on the engine.
+set -e
+cd "$(dirname "$0")"
+py="${AVE_PYTHON:-.venv/bin/python}"
+"$py" -c "import pytest" 2>/dev/null || "$py" -m pip install -q pytest
+exec "$py" -m pytest -q engine/tests "$@"

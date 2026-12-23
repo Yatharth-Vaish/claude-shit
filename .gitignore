@@ -1,0 +1,23 @@
+# Code, styles and taste are versioned. Media never is: it is huge, and often not yours to publish.
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+/references/*
+/assets/images/*
+/assets/videos/*
+/assets/stock/*
+/library/*
+/raw-footage/*
+/projects/*
+/exports/*
+!.gitkeep
+!/library/sfx/
+!/library/music/
+!/library/motion-graphics/
+!/library/luts/
+/library/sfx/*
+/library/music/*
+/library/motion-graphics/*
+/library/luts/*
+!/library/*/.gitkeep
